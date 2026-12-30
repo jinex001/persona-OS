@@ -230,7 +230,7 @@ function AnswerWorkspace({
         className="mt-8 flex items-end justify-between gap-6 border-b-2 border-black pb-3 text-[11px] font-semibold uppercase tracking-[0.18em] text-black md:mt-10"
       >
         <span>
-          {question.category} — {caseLabel}
+          {caseIndex >= 0 ? `${question.category} — ${caseLabel}` : question.category}
         </span>
         <span className="hidden min-w-0 truncate md:inline">Q: {question.question}</span>
         <span>{starter?.year ?? "Vol. 2026"}</span>
