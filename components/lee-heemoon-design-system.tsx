@@ -99,7 +99,7 @@ export function LeeHeemoonDesignSystem() {
         <div className="grid gap-6 md:grid-cols-2">
           <figure>
             <div className="flex aspect-[4/3] flex-col justify-end gap-2.5 bg-zinc-100 p-5">
-              <div className="self-start px-[5px] py-[5px] font-title text-xl font-medium leading-[26px] text-white" style={{ background: HEEMOON_BLUE }}>
+              <div className="self-start px-[5px] py-[5px] font-poppins text-xl font-medium leading-[26px] text-white" style={{ background: HEEMOON_BLUE }}>
                 Part 3. Minyo Samcheolli
               </div>
               <div className="font-nanum-r max-w-sm p-[5px] text-base leading-normal text-white [word-break:keep-all]" style={{ background: HEEMOON_BLUE }}>
@@ -136,8 +136,8 @@ export function LeeHeemoonDesignSystem() {
         <div className="grid gap-px bg-black ring-1 ring-black md:grid-cols-3">
           <div className="bg-white p-5">
             <div className="text-[11px] font-semibold uppercase tracking-[0.16em] text-zinc-500">Latin UI · Poppins</div>
-            <div className="mt-6 font-title text-4xl font-medium leading-tight text-black">Aa Part 1.</div>
-            <div className="mt-2 font-title text-sm font-semibold uppercase text-black">What&apos;s new? · Projects</div>
+            <div className="mt-6 font-poppins text-4xl font-medium leading-tight text-black">Aa Part 1.</div>
+            <div className="mt-2 font-poppins text-sm font-semibold uppercase text-black">What&apos;s new? · Projects</div>
           </div>
           <div className="bg-white p-5">
             <div className="text-[11px] font-semibold uppercase tracking-[0.16em] text-zinc-500">Korean · NanumSquareRound</div>
@@ -167,13 +167,13 @@ export function LeeHeemoonDesignSystem() {
             <img src="/case-studies/lee-heemoon/lee-heemoon-wordmark.svg" alt="Lee Heemoon" className="h-4 md:h-5" />
             <div className="hidden gap-6 md:flex">
               {["What's new?", "Projects", "About"].map((item, index) => (
-                <span key={item} className="flex flex-col items-center gap-[3px] font-title text-sm font-semibold uppercase leading-[14px] text-black">
+                <span key={item} className="flex flex-col items-center gap-[3px] font-poppins text-sm font-semibold uppercase leading-[14px] text-black">
                   {item}
                   <span className="h-[3px] w-[30px]" style={{ background: index === 0 ? HEEMOON_BLUE : "transparent" }} />
                 </span>
               ))}
             </div>
-            <span className="flex h-full items-center rounded-r-[50px] pl-3 pr-5 font-title text-[11px] text-white" style={{ background: HEEMOON_BLUE }}>
+            <span className="flex h-full items-center rounded-r-[50px] pl-3 pr-5 font-poppins text-[11px] text-white" style={{ background: HEEMOON_BLUE }}>
               © Ewon art
             </span>
           </div>

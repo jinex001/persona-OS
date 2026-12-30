@@ -9,15 +9,18 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
-        ink: "#111111",
-        paper: "#FAFAF8",
-        line: "#E5E1D8",
-        muted: "#6F6A61",
+        ink: "var(--ink)",
+        paper: "var(--bg)",
+        line: "var(--line)",
+        muted: "var(--muted)",
+        accent: "var(--accent)",
         panel: "#FFFFFF",
       },
       fontFamily: {
-        title: ["var(--font-poppins)", "sans-serif"],
-        serif: ["var(--font-instrument-serif)", "Georgia", "serif"],
+        title: ["var(--font-anton)", "var(--font-archivo)", "sans-serif"],
+        sans: ["var(--font-archivo)", "-apple-system", "Helvetica Neue", "sans-serif"],
+        serif: ["var(--font-archivo)", "-apple-system", "Helvetica Neue", "sans-serif"],
+        poppins: ["var(--font-poppins)", "sans-serif"],
       },
       boxShadow: {
         input: "0 -1px 0 rgba(17, 17, 17, 0.08)",

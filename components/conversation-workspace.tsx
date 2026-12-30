@@ -2,7 +2,8 @@
 
 import { useEffect, useMemo, useRef, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
-import { AnswerBlockRenderer, HeroMediaBlock, Pills, WorkIndex } from "@/components/knowledge-blocks";
+import { EditorialHome, Topbar, type HomeSectionId } from "@/components/editorial-home";
+import { AnswerBlockRenderer, HeroMediaBlock, Pills } from "@/components/knowledge-blocks";
 import {
   resolveQuestion,
   starterQuestions,
@@ -80,7 +81,20 @@ export function ConversationWorkspace() {
   function goHome() {
     setActiveQuestion(null);
     setComposerState("idle");
-    setIsTreeOpen(true);
+    setIsTreeOpen(false);
+    window.scrollTo({ top: 0 });
+  }
+
+  function navigateToSection(section: HomeSectionId) {
+    const scroll = () => document.getElementById(section)?.scrollIntoView({ behavior: "smooth", block: "start" });
+
+    if (!hasConversation) {
+      scroll();
+      return;
+    }
+
+    goHome();
+    requestAnimationFrame(() => requestAnimationFrame(scroll));
   }
 
   function activateQuestion(questionText: string) {
@@ -126,45 +140,34 @@ export function ConversationWorkspace() {
   }
 
   return (
-    <main className="min-h-screen bg-white text-ink">
+    <main className="min-h-screen bg-paper text-ink">
+      {hasConversation ? <div ref={answerTopRef} className="answer-top-anchor" /> : null}
+      <Topbar onNavigate={navigateToSection} onHome={goHome} isHome={!hasConversation} />
+
       {hasConversation ? (
-        <button
-          onClick={goHome}
-          className="fixed left-4 top-4 z-30 flex items-center gap-1.5 rounded-full bg-white/78 px-4 py-2.5 text-sm font-medium text-zinc-700 shadow-[0_12px_35px_rgba(0,0,0,0.08)] backdrop-blur-xl transition hover:bg-white hover:text-black md:left-7 md:top-7"
-          type="button"
-          aria-label="Back to start"
-        >
-          <span aria-hidden="true">←</span> Back
-        </button>
+        <FloatingQuestionTree
+          groups={knowledgeMapGroups}
+          activeQuestionId={activeQuestion?.id ?? null}
+          isHome={false}
+          isOpen={isTreeOpen}
+          onSelectQuestion={activateQuestion}
+          onGoHome={goHome}
+          onToggle={() => setIsTreeOpen((current) => !current)}
+        />
       ) : null}
 
-      <FloatingQuestionTree
-        groups={knowledgeMapGroups}
-        activeQuestionId={activeQuestion?.id ?? null}
-        isHome={!hasConversation}
-        isOpen={isTreeOpen}
-        onSelectQuestion={activateQuestion}
-        onGoHome={goHome}
-        onToggle={() => setIsTreeOpen((current) => !current)}
-      />
-
-      <section className="main-content min-h-screen min-w-0 px-5 pt-6 md:px-8 lg:px-10">
-        {hasConversation ? <div ref={answerTopRef} className="answer-top-anchor" /> : null}
-        <AnimatePresence mode="wait">
-          {!hasConversation ? (
-            <OpeningWorkspace key="opening" onSelectQuestion={activateQuestion} />
-          ) : null}
-        </AnimatePresence>
-
-        {hasConversation ? (
+      {hasConversation ? (
+        <section className="main-content min-h-screen min-w-0 px-5 pt-2 md:px-8 lg:px-10">
           <AnswerWorkspace
             key={activeQuestion.id}
             question={activeQuestion}
             onPresentationComplete={handlePresentationComplete}
             onSelectQuestion={activateQuestion}
           />
-        ) : null}
-      </section>
+        </section>
+      ) : (
+        <EditorialHome onSelectQuestion={activateQuestion} />
+      )}
     </main>
   );
 }
@@ -177,151 +180,6 @@ function fadeUp(delay: number) {
     animate: { opacity: 1, y: 0 },
     transition: { duration: 0.6, ease: EDITORIAL_EASE, delay },
   };
-}
-
-function OpeningWorkspace({ onSelectQuestion }: { onSelectQuestion: (question: string) => void }) {
-  const workCases = starterQuestions.filter((starter) => starter.category === "Work");
-  const servicesQuestion = starterQuestions.find((starter) => starter.category === "Services")?.question ?? "What can you build for me?";
-  const identityQuestion = starterQuestions.find((starter) => starter.category === "Identity")?.question ?? "Who are you?";
-
-  return (
-    <div className="mx-auto max-w-[1440px] pb-10">
-      <motion.div
-        {...fadeUp(0.05)}
-        className="mt-14 flex items-end justify-between gap-6 border-b-2 border-black pb-3 text-[11px] font-semibold uppercase tracking-[0.18em] text-black md:mt-16"
-      >
-        <span>Jinwh — Studio of One</span>
-        <span className="hidden md:inline">Berlin</span>
-        <span className="hidden md:inline">Brand · Product · Code</span>
-        <span>Vol. 2026</span>
-      </motion.div>
-
-      <h1 className="mt-6 font-title text-[clamp(52px,14.5vw,224px)] font-semibold uppercase leading-[0.86] tracking-[-0.045em] text-black">
-        <HeroLine index="01" delay={0.15}>
-          Identity<span className="text-[#ff1744]">.</span>
-        </HeroLine>
-        <HeroLine index="02" delay={0.3}>
-          Product<span className="text-[#ff1744]">.</span>
-        </HeroLine>
-        <HeroLine index="03" delay={0.45}>
-          <span className="bg-black px-[0.05em] text-[#39ff14]">Code.</span>
-        </HeroLine>
-      </h1>
-
-      <div className="mt-10 grid gap-8 border-t border-black pt-6 md:grid-cols-12">
-        <motion.p
-          {...fadeUp(0.7)}
-          className="font-serif text-3xl italic leading-[1.08] text-black md:col-span-6 md:text-5xl"
-        >
-          A studio of one — from the first mark to the shipped product.
-        </motion.p>
-        <motion.div {...fadeUp(0.85)} className="md:col-span-5 md:col-start-8">
-          <p className="text-base leading-7 text-zinc-700">
-            Independent designer in Berlin. I shape the brand, design the product, and build it with AI-assisted code — so
-            nothing gets lost between agency, designer, and developer.
-          </p>
-          <div className="mt-6 flex flex-wrap gap-3">
-            <button
-              type="button"
-              onClick={() => onSelectQuestion(servicesQuestion)}
-              className="rounded-full bg-black px-6 py-3 text-sm font-semibold text-white transition hover:bg-[#ff1744] focus:outline-none focus:ring-2 focus:ring-black focus:ring-offset-2"
-            >
-              What I can build for you →
-            </button>
-            <button
-              type="button"
-              onClick={() => onSelectQuestion(identityQuestion)}
-              className="rounded-full px-6 py-3 text-sm font-semibold text-black ring-2 ring-inset ring-black transition hover:bg-black hover:text-white focus:outline-none focus:ring-offset-2"
-            >
-              Who I am
-            </button>
-          </div>
-        </motion.div>
-      </div>
-
-      <motion.div {...fadeUp(1)} className="mt-16 grid gap-3 md:grid-cols-12">
-        <EditorialFigure
-          className="md:col-span-7"
-          aspect="aspect-[4/3]"
-          number="01"
-          caption="Build — Artist's Digital Archive, live since 2024"
-          video="/case-studies/lee-heemoon/lee-heemoon-360-carousel.mp4"
-          image="/case-studies/lee-heemoon/lee-heemoon-360-carousel-poster.jpg"
-          alt="The Lee Heemoon website's 360-degree Projects carousel rotating between project cards"
-          onClick={() => onSelectQuestion("Show me the Artist's Digital Archive case.")}
-        />
-        <div className="grid gap-3 md:col-span-5">
-          <EditorialFigure
-            aspect="aspect-[16/10]"
-            number="02"
-            caption="Product — SaaS Admin Redesign"
-            image="/case-studies/saas-admin-redesign/hero-poster.jpg"
-            alt="LIZ Smart Office floorplan and resource-management interface"
-            onClick={() => onSelectQuestion("Show me the SaaS Admin Redesign case.")}
-          />
-          <EditorialFigure
-            aspect="aspect-[16/10]"
-            number="03"
-            caption="Product — Filter-First Matching"
-            image="/case-studies/coach-finder-filter/hero.jpg"
-            alt="Coach-finder app home screen with filter pills"
-            onClick={() => onSelectQuestion("Show me the Filter-First Matching case.")}
-          />
-        </div>
-      </motion.div>
-
-      <section className="relative ml-[calc(50%-50vw)] mr-[calc(50%-50vw)] mt-24 w-screen bg-black px-5 py-20 text-white md:px-10 md:py-32">
-        <div className="mx-auto max-w-[1440px]">
-          <div className="text-[11px] font-semibold uppercase tracking-[0.18em] text-zinc-500">Manifesto</div>
-          <p className="mt-8 font-serif text-[clamp(40px,6.6vw,108px)] leading-[1.02] tracking-[-0.01em]">
-            Design is <Highlighter color="#ff1744">not presentation.</Highlighter> Design is the starting point for{" "}
-            <Highlighter color="#39ff14">finding the right solution.</Highlighter>
-          </p>
-        </div>
-      </section>
-
-      <section className="mt-24">
-        <div className="flex items-end justify-between gap-4 border-b-2 border-black pb-3">
-          <h2 className="font-title text-4xl font-semibold uppercase leading-[0.9] tracking-[-0.035em] text-black md:text-7xl">
-            Selected work
-          </h2>
-          <span className="text-[11px] font-semibold uppercase tracking-[0.18em] text-black">
-            Index — {String(workCases.length).padStart(2, "0")}
-          </span>
-        </div>
-        <WorkIndex cases={workCases} onSelect={onSelectQuestion} />
-      </section>
-
-      <section className="mt-24 grid gap-3 md:grid-cols-3">
-        <button
-          type="button"
-          onClick={() => onSelectQuestion(servicesQuestion)}
-          className="group flex min-h-[320px] flex-col justify-between bg-[#ff1744] p-6 text-left text-white transition hover:bg-black md:col-span-2 md:p-10"
-        >
-          <span className="text-[11px] font-semibold uppercase tracking-[0.18em]">Services</span>
-          <span>
-            <span className="block font-title text-4xl font-semibold uppercase leading-[0.92] tracking-[-0.035em] md:text-7xl">
-              A brand, a product, an idea?
-            </span>
-            <span className="mt-4 block font-serif text-2xl italic md:text-3xl">See what I can build for you →</span>
-          </span>
-        </button>
-        <button
-          type="button"
-          onClick={() => onSelectQuestion(identityQuestion)}
-          className="flex min-h-[320px] flex-col justify-between bg-zinc-100 p-6 text-left text-black transition hover:bg-zinc-200 md:p-10"
-        >
-          <span className="text-[11px] font-semibold uppercase tracking-[0.18em]">Identity</span>
-          <span className="font-serif text-3xl italic leading-[1.05] md:text-5xl">Who is behind the studio →</span>
-        </button>
-      </section>
-
-      <footer className="mt-16 flex flex-wrap justify-between gap-3 border-t-2 border-black pt-3 text-[11px] font-semibold uppercase tracking-[0.18em] text-black">
-        <span>© 2026 Jinwh — Studio of One</span>
-        <span>Berlin</span>
-      </footer>
-    </div>
-  );
 }
 
 function HeroLine({ index, delay, children }: { index: string; delay: number; children: React.ReactNode }) {
@@ -337,71 +195,6 @@ function HeroLine({ index, delay, children }: { index: string; delay: number; ch
         <span>{children}</span>
       </motion.span>
     </span>
-  );
-}
-
-function Highlighter({ color, children }: { color: string; children: React.ReactNode }) {
-  return (
-    <span
-      className="[box-decoration-break:clone] [-webkit-box-decoration-break:clone]"
-      style={{
-        backgroundImage: `linear-gradient(${color}, ${color})`,
-        backgroundSize: "100% 0.07em",
-        backgroundRepeat: "no-repeat",
-        backgroundPosition: "0 92%",
-      }}
-    >
-      {children}
-    </span>
-  );
-}
-
-function EditorialFigure({
-  className = "",
-  aspect,
-  number,
-  caption,
-  image,
-  video,
-  alt,
-  onClick,
-}: {
-  className?: string;
-  aspect: string;
-  number: string;
-  caption: string;
-  image: string;
-  video?: string;
-  alt: string;
-  onClick: () => void;
-}) {
-  return (
-    <figure className={className}>
-      <button type="button" onClick={onClick} className={`group relative block w-full overflow-hidden bg-zinc-100 ${aspect}`}>
-        {video ? (
-          <video
-            className="absolute inset-0 h-full w-full object-cover transition duration-700 group-hover:scale-[1.03]"
-            src={video}
-            poster={image}
-            autoPlay
-            muted
-            loop
-            playsInline
-            aria-label={alt}
-          />
-        ) : (
-          <img
-            className="absolute inset-0 h-full w-full object-cover transition duration-700 group-hover:scale-[1.03]"
-            src={image}
-            alt={alt}
-          />
-        )}
-      </button>
-      <figcaption className="mt-2 flex gap-3 text-[11px] font-semibold uppercase tracking-[0.16em] text-zinc-500">
-        <span className="text-black">Fig. {number}</span>
-        <span>{caption}</span>
-      </figcaption>
-    </figure>
   );
 }
 
@@ -434,7 +227,7 @@ function AnswerWorkspace({
     <div className="mx-auto max-w-[1280px] pb-20">
       <motion.div
         {...fadeUp(0.05)}
-        className="mt-14 flex items-end justify-between gap-6 border-b-2 border-black pb-3 text-[11px] font-semibold uppercase tracking-[0.18em] text-black md:mt-16"
+        className="mt-8 flex items-end justify-between gap-6 border-b-2 border-black pb-3 text-[11px] font-semibold uppercase tracking-[0.18em] text-black md:mt-10"
       >
         <span>
           {question.category} — {caseLabel}
@@ -498,7 +291,7 @@ function FloatingQuestionTree({
   onToggle: () => void;
 }) {
   return (
-    <div className="fixed right-4 top-4 z-30 md:right-7 md:top-7">
+    <div className="fixed bottom-4 right-4 z-30 md:bottom-7 md:right-7">
       <AnimatePresence mode="wait">
         {isOpen ? (
           <motion.aside

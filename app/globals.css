@@ -4,7 +4,12 @@
 
 :root {
   color-scheme: light;
-  background: #fafaf8;
+  --bg: #fafafa;
+  --ink: #151515;
+  --muted: #6f6f6c;
+  --line: #e3e3e0;
+  --accent: #c8401f;
+  background: var(--bg);
 }
 
 * {
@@ -49,9 +54,10 @@ body {
 
 body {
   margin: 0;
-  background: #fafaf8;
-  color: #111111;
-  font-family: var(--font-ibm-plex-sans), sans-serif;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-archivo), -apple-system, "Helvetica Neue", sans-serif;
+  -webkit-font-smoothing: antialiased;
   overflow-x: hidden;
 }
 
@@ -61,7 +67,46 @@ h3,
 h4,
 h5,
 h6 {
-  font-family: var(--font-poppins), sans-serif;
+  font-family: var(--font-archivo), sans-serif;
+}
+
+::selection {
+  background: var(--accent);
+  color: #fff;
+}
+
+/* Anton is a single-weight display face: keep it at 400 and open its tracking,
+   whatever weight or tracking utilities a heading carries. */
+.font-title {
+  font-weight: 400 !important;
+  letter-spacing: 0.01em !important;
+}
+
+@keyframes marquee-scroll {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.marquee-track {
+  animation: marquee-scroll 46s linear infinite;
+}
+
+@keyframes availability-pulse {
+  0% { box-shadow: 0 0 0 0 rgba(46, 158, 91, 0.45); }
+  70% { box-shadow: 0 0 0 8px rgba(46, 158, 91, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(46, 158, 91, 0); }
+}
+
+.availability-dot {
+  animation: availability-pulse 2.4s infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .marquee-track,
+  .availability-dot {
+    animation: none;
+  }
 }
 
 .main-content {
@@ -69,7 +114,7 @@ h6 {
 }
 
 .answer-top-anchor {
-  scroll-margin-top: 96px;
+  scroll-margin-top: 0;
 }
 
 .hero-media-orb {
