@@ -391,7 +391,7 @@ export const questionBank: QuestionNode[] = [
         label: "Studio Summary",
         title: "Identity, product, and code — by one person.",
         body:
-          "One point of contact and one line of reasoning, from the first mark to the shipped product. You end up with something that works, not a deck. Available for freelance projects from January 2027, 2\u20134 days per week, Berlin / remote. I work in English and German — send@jinwh.com.",
+          "One point of contact and one line of reasoning, from the first mark to the shipped product. You end up with something that works, not a deck. Available for freelance projects from January 2027, 2\u20134 days per week, Based in Berlin, working remotely worldwide. I work in English and German — send@jinwh.com.",
         signals: ["Corporate identity", "Digital product design", "Vibe coding", "Launch & maintenance"],
       },
       {
