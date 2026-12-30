@@ -391,7 +391,7 @@ export const questionBank: QuestionNode[] = [
         label: "Studio Summary",
         title: "Identity, product, and code — by one person.",
         body:
-          "One point of contact and one line of reasoning, from the first mark to the shipped product. You end up with something that works, not a deck.",
+          "One point of contact and one line of reasoning, from the first mark to the shipped product. You end up with something that works, not a deck. Available for freelance projects from January 2027, 2\u20134 days per week, Berlin / remote. I work in English and German — send@jinwh.com.",
         signals: ["Corporate identity", "Digital product design", "Vibe coding", "Launch & maintenance"],
       },
       {
@@ -596,7 +596,7 @@ export const questionBank: QuestionNode[] = [
               {
                 company: "Pyrexx",
                 narrative:
-                  "Started as a freelancer redesigning the company homepage with the marketing team, and building out design guidelines. That work turned into a full-time role, where I began building the SaaS admin product \u2014 the transition from interface design toward complex product systems.",
+                  "Started as a freelancer for the first year — redesigning the company homepage and the quotation portal with the marketing team, and building out design guidelines. That work turned into a full-time role, where I began building the SaaS admin product \u2014 the transition from interface design toward complex product systems.",
               },
             ],
             tags: ["SaaS", "Admin Interfaces", "Dashboards", "Data Management", "Design Systems"],
@@ -647,7 +647,7 @@ export const questionBank: QuestionNode[] = [
               {
                 company: "Manon Brasserie",
                 context: "Digital creative direction",
-                narrative: "Website structure, layout and seasonal visual direction.",
+                narrative: "Website structure, layout and seasonal visual direction — plus a QR lunch-menu operations page, updated weekly for guests.",
               },
             ],
           },

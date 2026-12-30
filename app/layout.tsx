@@ -23,23 +23,23 @@ const poppins = Poppins({
 
 export const metadata: Metadata = {
   applicationName: "Portfolio OS",
-  title: "Portfolio OS — Jinwh",
-  description: "A one-person design studio — brand identity, digital product design, and AI-assisted development, end to end.",
+  title: "Woohyung Jin — Independent Product & Identity Designer, Berlin",
+  description: "Berlin-based freelance product and identity designer. B2B SaaS, design systems, admin interfaces, brand identity and AI-assisted builds. Available 2-4 days/week from January 2027.",
   metadataBase: new URL("https://os.jinwh.com"),
   alternates: {
     canonical: "/",
   },
   openGraph: {
-    title: "Portfolio OS — Jinwh",
-    description: "A one-person design studio — brand identity, digital product design, and AI-assisted development, end to end.",
+    title: "Woohyung Jin — Independent Product & Identity Designer, Berlin",
+    description: "Berlin-based freelance product and identity designer. B2B SaaS, design systems, admin interfaces, brand identity and AI-assisted builds. Available 2-4 days/week from January 2027.",
     url: "https://os.jinwh.com/",
     siteName: "Portfolio OS",
     type: "website",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Portfolio OS — Jinwh",
-    description: "A one-person design studio — brand identity, digital product design, and AI-assisted development, end to end.",
+    title: "Woohyung Jin — Independent Product & Identity Designer, Berlin",
+    description: "Berlin-based freelance product and identity designer. B2B SaaS, design systems, admin interfaces, brand identity and AI-assisted builds. Available 2-4 days/week from January 2027.",
   },
 };
 
