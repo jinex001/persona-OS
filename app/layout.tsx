@@ -1,23 +1,24 @@
 import type { Metadata } from "next";
-import { IBM_Plex_Sans, Instrument_Serif, Poppins } from "next/font/google";
+import { Anton, Archivo, Poppins } from "next/font/google";
 import "./globals.css";
 
-const ibmPlexSans = IBM_Plex_Sans({
-  subsets: ["latin"],
-  weight: ["400", "500", "600"],
-  variable: "--font-ibm-plex-sans",
-});
-
-const instrumentSerif = Instrument_Serif({
+const anton = Anton({
   subsets: ["latin"],
   weight: "400",
-  style: ["normal", "italic"],
-  variable: "--font-instrument-serif",
+  variable: "--font-anton",
 });
 
+const archivo = Archivo({
+  subsets: ["latin"],
+  weight: ["400", "500", "600"],
+  style: ["normal", "italic"],
+  variable: "--font-archivo",
+});
+
+// Poppins stays for the Lee Heemoon design-system specimen, which shows that site's own type.
 const poppins = Poppins({
   subsets: ["latin"],
-  weight: ["600"],
+  weight: ["500", "600"],
   variable: "--font-poppins",
 });
 
@@ -49,7 +50,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={`${ibmPlexSans.variable} ${poppins.variable} ${instrumentSerif.variable}`}>
+    <html lang="en" className={`${anton.variable} ${archivo.variable} ${poppins.variable}`}>
       <body>{children}</body>
     </html>
   );

@@ -2,6 +2,7 @@
 
 import { useState, type KeyboardEvent, type ReactNode, type TouchEvent } from "react";
 import { motion, useReducedMotion } from "framer-motion";
+import { LeeHeemoonDesignSystem, LeeHeemoonSystemTile } from "@/components/lee-heemoon-design-system";
 import { starterQuestions } from "@/data/portfolio-response";
 import type {
   AnswerBlock,
@@ -34,7 +35,6 @@ export function MotionBlock({ delay, eyebrow, children }: MotionBlockProps) {
       initial="hidden"
       animate="show"
       transition={{ duration: 0.42, ease: [0.22, 1, 0.36, 1], delay }}
-      className="bg-white"
       data-state="completed"
     >
       <div className="mb-6 border-t-2 border-black pt-3 text-[11px] font-semibold uppercase tracking-[0.18em] text-black">{eyebrow}</div>
@@ -75,7 +75,7 @@ export function HeroMediaBlock({ media, fallbackTitle, fallbackImage }: HeroMedi
         role="img"
         aria-label={fallbackTitle}
       >
-        <span className="font-title text-[clamp(56px,13vw,220px)] font-semibold uppercase leading-[0.84] tracking-[-0.05em] text-[#39ff14]">
+        <span className="font-title text-[clamp(56px,13vw,220px)] font-semibold uppercase leading-[0.9] tracking-[-0.05em] text-[var(--bg)]">
           {fallbackTitle}
         </span>
       </motion.div>
@@ -222,7 +222,7 @@ export function AnswerBlockRenderer({
         <ol className="mt-10 grid gap-x-10 md:grid-cols-2">
           {block.steps.map((step, index) => (
             <li key={step} className="flex gap-5 border-t border-black py-5" data-state="related">
-              <span className="w-10 shrink-0 font-title text-2xl font-semibold leading-7 tracking-[-0.03em] text-[#ff1744] tabular-nums">
+              <span className="w-10 shrink-0 font-title text-2xl font-semibold leading-7 tracking-[-0.03em] text-accent tabular-nums">
                 {String(index + 1).padStart(2, "0")}
               </span>
               <TypewriterText as="p" text={step} speed={16} className="text-lg leading-7 text-black" />
@@ -235,9 +235,9 @@ export function AnswerBlockRenderer({
 
   if (block.type === "serviceStack") {
     const accents = [
-      "bg-[#ff1744] text-white",
-      "bg-black text-[#39ff14]",
-      "bg-[#39ff14] text-black",
+      "bg-accent text-white",
+      "bg-ink text-white",
+      "bg-line text-ink",
     ];
 
     return (
@@ -285,6 +285,30 @@ export function AnswerBlockRenderer({
               </figure>
             </article>
           ))}
+        </div>
+      </MotionBlock>
+    );
+  }
+
+  if (block.type === "designSystem") {
+    return (
+      <MotionBlock delay={delay} eyebrow={block.label}>
+        <div className="grid gap-6 md:grid-cols-12 md:gap-10">
+          <div className="self-start md:sticky md:top-24 md:col-span-4">
+            <span className="inline-block bg-[#0106c7] px-2 font-title text-5xl font-semibold leading-none tracking-[-0.05em] text-white md:text-6xl">
+              DS
+            </span>
+            <TypewriterText
+              as="h2"
+              text={block.title}
+              speed={14}
+              className="mt-5 font-title text-3xl font-semibold uppercase leading-[0.95] tracking-[-0.03em] text-black md:text-4xl"
+            />
+            <p className="mt-5 text-base leading-7 text-zinc-700">{block.body}</p>
+          </div>
+          <div className="md:col-span-8">
+            <LeeHeemoonDesignSystem />
+          </div>
         </div>
       </MotionBlock>
     );
@@ -387,7 +411,7 @@ export function AnswerBlockRenderer({
           <button
             key={question}
             onClick={() => onQuestionSelect(question)}
-            className="group flex w-full items-center justify-between gap-6 border-t border-black px-1 py-5 text-left transition-colors hover:bg-[#39ff14] md:px-3"
+            className="group flex w-full items-center justify-between gap-6 border-t border-black px-1 py-5 text-left transition-colors hover:bg-black/[0.04] md:px-3"
             type="button"
             data-state="related"
           >
@@ -420,7 +444,7 @@ export function Pills({
           key={item}
           className={`rounded-full font-semibold uppercase tracking-[0.12em] ring-1 ring-inset ${
             size === "sm" ? "px-2.5 py-1 text-[10px]" : "px-3 py-1.5 text-[11px]"
-          } ${tone === "inverted" ? "text-[#39ff14] ring-[#39ff14]" : "text-black ring-black"}`}
+          } ${tone === "inverted" ? "text-white ring-white/60" : "text-ink ring-line"}`}
         >
           {item}
         </li>
@@ -449,7 +473,7 @@ export function WorkIndex({
           <button
             type="button"
             onClick={() => onSelect(work.question)}
-            className={`group grid w-full grid-cols-12 items-center gap-x-4 gap-y-4 border-b border-black px-1 text-left transition-colors hover:bg-[#39ff14] focus:outline-none focus-visible:bg-[#39ff14] md:px-3 ${
+            className={`group grid w-full grid-cols-12 items-center gap-x-4 gap-y-4 border-b border-black px-1 text-left transition-colors hover:bg-black/[0.04] focus:outline-none focus-visible:bg-black/[0.04] md:px-3 ${
               compact ? "py-4 md:py-5" : "py-6 md:py-8"
             }`}
             data-state="related"
@@ -494,7 +518,7 @@ export function WorkIndex({
 function WorkThumbnail({ src, label }: { src?: string; label: string }) {
   if (!src) {
     return (
-      <span className="flex aspect-[4/3] items-center justify-center bg-black p-2 text-center font-title text-sm font-semibold uppercase leading-tight tracking-[-0.02em] text-[#39ff14] md:p-3 md:text-base">
+      <span className="flex aspect-[4/3] items-center justify-center bg-black p-2 text-center font-title text-sm font-semibold uppercase leading-tight tracking-[-0.02em] text-[var(--bg)] md:p-3 md:text-base">
         {label}
       </span>
     );
@@ -510,12 +534,16 @@ function WorkThumbnail({ src, label }: { src?: string; label: string }) {
 }
 
 function ServiceMedia({ media }: { media: ServicePhase["media"] }) {
+  if (media.kind === "leeHeemoonSystem") {
+    return <LeeHeemoonSystemTile label={media.alt} />;
+  }
+
   if (media.kind === "specimen") {
     return (
       <div
         role="img"
         aria-label={media.alt}
-        className="relative flex aspect-[4/3] flex-col justify-between overflow-hidden bg-[#ff1744] p-6 text-white md:p-8"
+        className="relative flex aspect-[4/3] flex-col justify-between overflow-hidden bg-accent p-6 text-white md:p-8"
       >
         <div className="flex items-start justify-between text-[11px] font-semibold uppercase tracking-[0.16em]">
           <span>Mark</span>
@@ -525,7 +553,7 @@ function ServiceMedia({ media }: { media: ServicePhase["media"] }) {
         <div className="flex items-end justify-between gap-6">
           <span className="font-serif text-[clamp(120px,22vw,260px)] italic leading-[0.75]">Aa</span>
           <span className="mb-3 grid grid-cols-2 gap-1.5">
-            {["#ff1744", "#111111", "#39ff14", "#ffffff"].map((swatch) => (
+            {["#c8401f", "#151515", "#e3e3e0", "#ffffff"].map((swatch) => (
               <span key={swatch} className="size-8 ring-1 ring-white/70 md:size-12" style={{ background: swatch }} />
             ))}
           </span>
@@ -601,7 +629,7 @@ export function EvidenceBlock({
       <div className="grid gap-6 md:grid-cols-12 md:gap-10">
         <div className="self-start md:sticky md:top-24 md:col-span-4">
           {decisionNumber ? (
-            <span className="inline-block bg-black px-2 font-title text-6xl font-semibold leading-none tracking-[-0.05em] text-[#39ff14] md:text-7xl">
+            <span className="inline-block bg-accent px-2 font-title text-6xl font-semibold leading-none tracking-[-0.05em] text-white md:text-7xl">
               {decisionNumber}
             </span>
           ) : null}
